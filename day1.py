@@ -15,4 +15,15 @@ third = int(next(it))
 
 answer = first * second * third
 
+# print(answer)
+
+asc = {key: value for key, value in sorted(dic.items(), key=lambda item: item[1])}
+
+it = iter(asc)
+first = int(next(it))
+second = int(next(it))
+third = int(next(it))
+
+answer = first * second * third
+
 print(answer)
