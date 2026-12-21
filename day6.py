@@ -17,12 +17,6 @@ with open('day6input.txt', 'r') as file:
 print(numConnections)
 print(connections)
 
-maxNum = -1
-best = -1
+maxNum = max(numConnections, key=numConnections.get)
 
-for num in numConnections:
-    if numConnections[num] > maxNum:
-        maxNum = numConnections[num]
-        best = num
-
-print(best)
+print(maxNum)
