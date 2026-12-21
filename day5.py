@@ -63,11 +63,8 @@ def pressButtonResult(instruction, displayedValue):
     else:
         return returnVal
 
-for instruction in microwave_instructions:
-    returnVal = pressButtonResult(instruction, "0")
-
 permutations = []
-for r in range(0, 4):
+for r in range(0, 8):
     permutations += list(itertools.product(microwave_instructions, repeat=r))
 
 numbers = {}
@@ -77,8 +74,28 @@ for permutation in permutations:
     for instruction in permutation:
         value = pressButtonResult(instruction, value)
     
-    #print(str(value) + "  :  " + str(permutation))
     numbers[int(value)] = 1
+
+previousNumbers = numbers
+
+# Mark a number with 0 if we have tried applying every instruction to it already
+while True:
+    newNumbers = numbers.copy()
+
+    for number in numbers:
+        if newNumbers[int(number)] != 0:
+            for instruction in microwave_instructions:
+                result = pressButtonResult(instruction, number)
+                newNumbers[int(result)] = newNumbers.get(int(result), 1)
+            newNumbers[int(number)] = 0
+
+    numbers = newNumbers
+
+    # Break when applying instructions stops making new numbers
+    if previousNumbers == numbers:
+        break
+
+    previousNumbers = numbers.copy()
 
 numSum = 0
 
