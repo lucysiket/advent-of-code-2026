@@ -7,35 +7,38 @@ with open('day4input.txt', 'r') as file:
 requireInstructions = 0
 
 def getShortestSequenceLength(barcode):
-    # every possible endpoint of the sequence, index 0 till i
+    
     shortestSequenceLength = -1
-    for i in range(0, len(barcode)+1):  # subsequence
-        subsequence = barcode[0:i+1]
-        print(subsequence)
+    # Every end point, for a subsequence starting at 0
+    for end in range(0, len(barcode)+1):
+        subsequence = barcode[0:end+1]
         isValid = True
 
-        for s in range(0, len(subsequence)):  # subsequence letter
-            char = subsequence[s]
-            
-            chosenLetter = char
+        # Every index in the first subsequence
+        for index in range(0, len(subsequence)):
+            original = subsequence[index]
 
-            # checking each subsequent letter matches other parts of barcode
-            for index in range(s+len(subsequence), len(barcode), len(subsequence)):
-                curr = barcode[index]
+            chosenLetter = original
+
+            # Checking the index for every other "part" to check it matches
+            for part in range(index+len(subsequence), len(barcode), len(subsequence)):
+                current = barcode[part]
 
                 if chosenLetter == "?":
-                    chosenLetter = curr
+                    chosenLetter = current
 
-                if curr != char:
+                if current != chosenLetter and not(current == "?" or chosenLetter == "?"):
                     isValid = False
+                    break
+            
+            if not isValid:
+                break
 
         if isValid:
-            shortestSequenceLength = i + 1
+            shortestSequenceLength = end + 1
             break
             
     return shortestSequenceLength
-
-print(getShortestSequenceLength("??bg?v??"))
 
 
 for barcode in barcodes:
@@ -49,6 +52,6 @@ for barcode in barcodes:
         requireInstructions += 1
         continue
     
-    #requireInstructions += shortestSequenceLength
+    requireInstructions += getShortestSequenceLength(barcode)
 
-#print(requireInstructions)
+print(requireInstructions)
