@@ -28,11 +28,11 @@ def pressButtonResult(instruction, displayedValue):
 
     # [*A]
     if instruction[0] == "*":
-        return str(int(displayedValue) * int(number))
+        returnVal = str(int(displayedValue) * int(number))
 
     # [/A]
     elif instruction[0] == "/":
-        return str(math.floor(int(displayedValue) / int(number)))
+        returnVal = str(math.floor(int(displayedValue) / int(number)))
     
     # [A->B]
     elif "->" in instruction:
@@ -40,22 +40,28 @@ def pressButtonResult(instruction, displayedValue):
         a = instruction[0:arrowIndex]
         b = instruction[arrowIndex+2:len(instruction)]
         result = displayedValue.replace(a, b)
-        return result
+        returnVal = result
     
     # [oct]
     elif instruction == "oct":
-        return toOctal(displayedValue)
+        returnVal = toOctal(displayedValue)
     
     # [bksp]
     elif instruction == "bksp":
         if len(displayedValue) == 1:
-            return "0"
+            returnVal = "0"
         else:
-            return displayedValue[0:len(displayedValue)-1]
+            returnVal = displayedValue[0:len(displayedValue)-1]
 
     # [A]
     elif len(instruction) == 1:
-        return instruction if displayedValue == "0" else displayedValue + instruction
+        returnVal = instruction if displayedValue == "0" else displayedValue + instruction
+
+    # Check if this instruction makes it exceed 4 digits
+    if len(str(returnVal)) > 4:
+        return displayedValue
+    else:
+        return returnVal
 
 for instruction in microwave_instructions:
     returnVal = pressButtonResult(instruction, "0")
@@ -71,7 +77,7 @@ for permutation in permutations:
     for instruction in permutation:
         value = pressButtonResult(instruction, value)
     
-    print(str(value) + "  :  " + str(permutation))
+    #print(str(value) + "  :  " + str(permutation))
     numbers[int(value)] = 1
 
 numSum = 0
@@ -80,4 +86,7 @@ for num in numbers:
     numSum += int(num)
 
 print(numSum)
+#print(numbers)
+# keep a list of the sets of instructions that reach a certain number
+# then permutate those instructions
 
