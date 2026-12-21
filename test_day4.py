@@ -2,7 +2,7 @@ import io
 import os
 from contextlib import nullcontext, redirect_stdout
 
-from day4shortest import getShortestSequenceLength
+from day4 import getShortestSequenceLength
 
 SILENCE_OUTPUT = True  # set to False to see your debug prints
 
@@ -19,7 +19,10 @@ EXAMPLES = [
     ("??bg?v??", 4),
     ("??b?????", 1),
     ("???", 1),
+    ("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", 16),
 ]
+
+WIDTH = max(len(b) for b, _ in EXAMPLES) + 2
 
 
 def run(barcode):
@@ -30,11 +33,11 @@ def run(barcode):
 def row(name, expected, actual):
     ok = actual == expected
     colour = GREEN if ok else RED
-    print(f"{colour}{name:<12} {expected:>8} {actual:>8}  {'PASS' if ok else 'FAIL'}{RESET}")
+    print(f"{colour}{name:<{WIDTH}} {expected:>8} {actual:>8}  {'PASS' if ok else 'FAIL'}{RESET}")
     return ok
 
 
-print(f"{'BARCODE':<12} {'EXPECTED':>8} {'ACTUAL':>8}  RESULT")
+print(f"{'BARCODE':<{WIDTH}} {'EXPECTED':>8} {'ACTUAL':>8}  RESULT")
 passed = 0
 total = 0
 for barcode, expected in EXAMPLES:
@@ -42,7 +45,7 @@ for barcode, expected in EXAMPLES:
     total += actual
     passed += row(barcode, expected, actual)
 
-row("TOTAL", 16, total)
+row("TOTAL", sum(e for _, e in EXAMPLES), total)
 
 colour = GREEN if passed == len(EXAMPLES) else RED
 print(f"\n{colour}{passed}/{len(EXAMPLES)} passed{RESET}")

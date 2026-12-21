@@ -40,7 +40,7 @@ def getShortestSequenceLength(barcode):
             
     return shortestSequenceLength
 
-
+'''
 for barcode in barcodes:
     colourFreq = {}
 
@@ -51,7 +51,10 @@ for barcode in barcodes:
     if len(colourFreq) <= 1:
         requireInstructions += 1
         continue
-    
-    requireInstructions += getShortestSequenceLength(barcode)
+'''
+
+barcode = "".join(barcodes)
+
+requireInstructions += getShortestSequenceLength(barcode)
 
 print(requireInstructions)
