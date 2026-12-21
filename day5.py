@@ -1,0 +1,83 @@
+import math, itertools
+
+with open('day5input.txt', 'r') as file:
+    for line in file:
+        instructions = line.strip()
+        microwave_instructions = instructions.split(" ")
+
+for index in range(0, len(microwave_instructions)):
+    current = microwave_instructions[index]
+    microwave_instructions[index] = current[1:len(current)-1]
+
+def toOctal(num):
+    if int(num) == 0:
+        return 0
+
+    result = ""
+
+    while int(num) != 0:
+        remainder = int(num) % 8
+        result += str(remainder)
+        num = math.floor(int(num) / 8)
+
+    return int(result[::-1])
+
+def pressButtonResult(instruction, displayedValue):
+    displayedValue = str(displayedValue)
+    number = instruction[1:len(instruction)]
+
+    # [*A]
+    if instruction[0] == "*":
+        return str(int(displayedValue) * int(number))
+
+    # [/A]
+    elif instruction[0] == "/":
+        return str(math.floor(int(displayedValue) / int(number)))
+    
+    # [A->B]
+    elif "->" in instruction:
+        arrowIndex = instruction.index("-")
+        a = instruction[0:arrowIndex]
+        b = instruction[arrowIndex+2:len(instruction)]
+        result = displayedValue.replace(a, b)
+        return result
+    
+    # [oct]
+    elif instruction == "oct":
+        return toOctal(displayedValue)
+    
+    # [bksp]
+    elif instruction == "bksp":
+        if len(displayedValue) == 1:
+            return "0"
+        else:
+            return displayedValue[0:len(displayedValue)-1]
+
+    # [A]
+    elif len(instruction) == 1:
+        return instruction if displayedValue == "0" else displayedValue + instruction
+
+for instruction in microwave_instructions:
+    returnVal = pressButtonResult(instruction, "0")
+
+permutations = []
+for r in range(0, 4):
+    permutations += list(itertools.product(microwave_instructions, repeat=r))
+
+numbers = {}
+
+for permutation in permutations:
+    value = "0"
+    for instruction in permutation:
+        value = pressButtonResult(instruction, value)
+    
+    print(str(value) + "  :  " + str(permutation))
+    numbers[int(value)] = 1
+
+numSum = 0
+
+for num in numbers:
+    numSum += int(num)
+
+print(numSum)
+
