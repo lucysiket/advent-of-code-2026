@@ -32,7 +32,7 @@ while queues != [[], [], [], []] and not found:
 
             # first node where all corner BFS reach is the centre
             if visited_nodes[0].get(node, 0) != 0 and visited_nodes[1].get(node, 0) != 0 and visited_nodes[2].get(node, 0) != 0 and visited_nodes[3].get(node, 0) != 0:
-                print(node)
+                center = node
                 found = True
                 break
 
@@ -48,3 +48,21 @@ while queues != [[], [], [], []] and not found:
 
         if found:
             break
+
+print(center)
+# do a BFS from the middle, keep track of how up and down
+# based on how many visited neighbours it has near it
+visited = {center: 1}
+queue = [center]
+
+while queue != []:
+    temp = queue.copy()
+    queue = []
+    
+    for node in temp:
+
+        # add neighbours to queue and mark as visited
+        for neighbour in neighbours[node]:
+            if visited.get(neighbour, 0) == 0:
+                visited[neighbour] = 1
+                queue.append(neighbour)
