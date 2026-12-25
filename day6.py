@@ -1,5 +1,6 @@
-connections = {}
-numConnections = {}
+from pprint import pprint
+
+neighbours = {}
 
 with open('day6input.txt', 'r') as file:
     for line in file:
@@ -8,15 +9,42 @@ with open('day6input.txt', 'r') as file:
         first = seperated[0]
 
         for i in range(1, len(seperated)):
-            numConnections[first] = numConnections.get(first, 0) + 1
-            if connections.get(first, 0) == 0:
-                connections[first] = [seperated[i]]
-            else:
-                connections[first] += [seperated[i]]
-        
-print(numConnections)
-print(connections)
+            current = seperated[i]
+            neighbours.setdefault(first, []).append(current)
+            neighbours.setdefault(current, []).append(first)
 
-maxNum = max(numConnections, key=numConnections.get)
+# Do a BFS from each corner, marking each node as visited by 1/2/3/4 of the corners
+# The first node to be visited by all 4 is the centre
+corners = [node for node, neighbour in neighbours.items() if len(neighbour) == 2]
 
-print(maxNum)
+visited_nodes = [{corners[0]: 1}, {corners[1]: 1}, {corners[2]: 1}, {corners[3]: 1}]
+queues = [[corners[0]], [corners[1]], [corners[2]], [corners[3]]]
+found = False
+
+while queues != [[], [], [], []] and not found:
+    # each corners individual BFS, clearing its queue
+    for i in range(0, len(corners)):
+        queue = queues[i].copy()
+        queues[i] = []
+
+        # nodes in queue for the search
+        for node in queue:
+
+            # first node where all corner BFS reach is the centre
+            if visited_nodes[0].get(node, 0) != 0 and visited_nodes[1].get(node, 0) != 0 and visited_nodes[2].get(node, 0) != 0 and visited_nodes[3].get(node, 0) != 0:
+                print(node)
+                found = True
+                break
+
+            if found:
+                break
+
+            # add its unvisited neighbours to the queue for next round
+            for neighbour in neighbours[node]:
+                # unvisited
+                if visited_nodes[i].get(neighbour, 0) == 0:
+                    queues[i].append(neighbour)
+                    visited_nodes[i][neighbour] = 1
+
+        if found:
+            break
